@@ -6,7 +6,8 @@
 
 - All application tables are described by TypeScript `ql_*` addon models and synchronized automatically by QlOrm.
 - Do not add Drizzle, Drizzle schemas or migration files.
-- Addon manifests declare fields, type, length/validation, owner, ACL, views and dependencies.
+- Addon manifests declare domain fields, type, length/validation, owner, ACL, views and dependencies.
+- `QlOrm` automatically injects and manages Odoo-style system audit fields (`created_at`, `updated_at`, `create_uid` [private], `write_uid` [private]) when `logAccess !== false` (default `true`) and soft-delete fields (`active` [default `true`], `deleted_at` [private]) when `softDelete !== false` (default `true`). Addon models do not redeclare `created_at`/`updated_at` manually; transient, technical, or append-only ledger models opt out explicitly with `softDelete: false` (and `logAccess: false` where appropriate).
 - Every addon manifest declares a `data` array. QlOrm validates and loads default records after schema sync in dependency order, using stable addon external IDs (`ir.model.data`) and a per-record `insert_only` or `reconcile` policy. Empty arrays are valid when no safe system/reference defaults exist; user-owned and rights-sensitive domain records must not be fabricated as seed data.
 - `ql_geo` owns the shared `res.country` reference catalog. It seeds the ISO 3166-1 alpha-2 set with English names; country subdivisions and user addresses are outside this scope.
 - Domain reads/writes go through QlOrm. Do not create a parallel CRUD/domain layer in API or database packages.

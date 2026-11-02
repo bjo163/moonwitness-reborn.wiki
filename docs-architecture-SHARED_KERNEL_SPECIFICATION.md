@@ -15,7 +15,8 @@
 | Audit metadata | actor/service, action, timestamp, request/job correlation; redact secrets | Shared runtime; append-only audit semantics to be designed |
 | Review state | draft/submitted/in-review/changes-requested/approved/rejected/withdrawn | `ql_workflow` transitions; domain retains content |
 | Publication state | private/unlisted/public/withdrawn or approved taxonomy | workflow/content owner; must be ACL checked |
-| Temporal metadata | created/updated/valid-from/valid-to as applicable, timezone explicit | Model owner defines semantics |
+| Temporal metadata | `created_at` and `updated_at` injected/managed automatically by `QlOrm` (`logAccess !== false`); domain-specific temporal bounds (`valid_from`/`valid_to`) defined by model owner | `ql_orm` runtime + model owner |
+| Soft-delete & audit | `active` (boolean, default `true`), `deleted_at` (private datetime), `create_uid` (private), `write_uid` (private) injected/managed automatically by `QlOrm` (`softDelete !== false`, `logAccess !== false`) | `ql_orm` runtime |
 | Locale metadata | BCP 47 locale and fallback behavior for localized content | `ql_base` contract; content addon owns translations |
 | Owner/tenant scope | owner field and optional organization scope | Domain addon must enforce; no implicit global visibility |
 
