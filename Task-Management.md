@@ -2,6 +2,8 @@
 
 GitHub Issues are the single canonical task register for MoonWitness. The project does not use a local task tracker, generated TODO list, GitHub Project, or milestone as a second status authority. Human-authored project specifications and governance are maintained in this Wiki.
 
+The repository retains `CHANGELOG.md` only as a release-workflow-generated artifact. It is not a task register or a second project-documentation authority.
+
 ## One task, one Issue
 
 Every task has one stable `MW-NNNN` identifier in its Issue title and body. Its contract records the goal, owner, acceptance criteria, dependency IDs and links, evidence, and any execution constraints. The Issue body also retains the original tracker row as an immutable migration snapshot where applicable; that snapshot is provenance, not current status.

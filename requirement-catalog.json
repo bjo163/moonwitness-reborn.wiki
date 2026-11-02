@@ -26818,7 +26818,7 @@
       ],
       "specification_status": "REVIEW_REQUIRED",
       "implementation_status": "UNKNOWN",
-      "implementation_review_basis": "UNKNOWN: The legacy source statement is explicitly superseded by owner-accepted MW-ADR-018. Current policy makes docs/governance/task-tracker.json canonical and TODO.md generated; preserve this source statement for traceability, but do not treat it as live authority."
+      "implementation_review_basis": "UNKNOWN: The legacy source statement is explicitly superseded by owner-accepted MW-ADR-021. GitHub Issues now hold the canonical task register and this Wiki is the canonical documentation home; preserve the statement only as source provenance."
     },
     {
       "id": "MWREQ-01457",

@@ -26,7 +26,9 @@ Instruksi agent workspace ada di [`AGENTS.md`](https://github.com/bjo163/moonwit
 
 ### Task and documentation sources
 
-Use the [GitHub Issues workflow](https://github.com/bjo163/moonwitness-reborn/blob/main/Task-Management) for task status and the [project Wiki](https://github.com/bjo163/moonwitness-reborn/blob/main/Home) for canonical documentation. The repository does not keep a local task database or generated TODO list.
+Use the [GitHub Issues workflow](https://github.com/bjo163/moonwitness-reborn/wiki/Task-Management) for task status and the [project Wiki](https://github.com/bjo163/moonwitness-reborn/wiki) for canonical documentation. The repository does not keep a local task database or generated TODO list.
+
+The public landing page's progress summary reads task state from GitHub Issues and caches the result in the API process for one minute. `GITHUB_TOKEN` is optional and server-only; it raises the GitHub API rate limit and must never be exposed to the browser.
 
 Web menggunakan rewrite Next.js ke API. Akun memiliki sesi cookie `HttpOnly`, password di-hash dengan scrypt, dan data percakapan dibatasi per akun. `POST /chat` menerima `{ "conversationId": "...", "input": "..." }`.
 
